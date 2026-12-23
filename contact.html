@@ -4,37 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ติดต่อ | ณภัทร จันทะเบี้ยว</title>
-<style>
-:root{--navy:#0b1f4d;--blue:#2563eb;--ice:#e8f0ff}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans Thai",system-ui,sans-serif;line-height:1.7;color:var(--navy);background:linear-gradient(var(--navy) 230px,var(--ice) 230px) no-repeat var(--ice);min-height:100vh}
-nav{display:flex;gap:4px;max-width:560px;margin:auto;padding:12px}
-nav a{flex:1;padding:8px 2px;text-align:center;color:#cfe0ff;text-decoration:none;border-radius:99px;font-size:.92rem}
-nav [aria-current]{background:#fff;color:var(--navy);font-weight:700}
-main{max-width:536px;margin:12px 12px 0;padding:24px 20px;background:#fff;border-radius:24px;box-shadow:0 12px 32px #0b1f4d33}
-@media(min-width:560px){main{margin:12px auto 0}}
-h1{margin:0 0 12px;font-size:1.5rem;line-height:1.4;text-align:center}
-h2{margin:28px 0 8px;font-size:1.15rem;border-left:5px solid var(--blue);padding-left:10px}
-h3{margin:0;font-size:1rem;color:var(--blue)}
-p{margin:6px 0 12px}
-img{display:block;max-width:100%;margin:12px auto;border-radius:16px}
-.me{width:220px;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:50%;border:6px solid #fff;outline:4px solid var(--blue);margin-bottom:20px}
-.me~h1+p,main:has(.me)>p{text-align:center}
-.logo{width:100px;border-radius:50%;margin-top:24px}
-.gif{width:200px}
-ol{list-style:none;margin:0 0 0 6px;padding:0;border-left:3px solid #bcd0fb}
-li{position:relative;padding:0 0 12px 20px}
-li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--blue);border:3px solid #fff}
-label{display:block;font-weight:600}
-input,button{display:block;width:100%;font:inherit;border-radius:12px;padding:12px}
-input{margin:4px 0 16px;border:2px solid #c9d8f8;background:#f7f9ff}
-input:focus{border-color:var(--blue);outline:none;background:#fff}
-button{border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
-button:disabled{opacity:.6}
-a:focus-visible,button:focus-visible{outline:3px solid #7dd3fc}
-#msg{text-align:center}
-footer{text-align:center;padding:20px;font-size:.82rem;color:#51638f}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav><a href="index.html">หน้าแรก</a><a href="about.html">ประวัติ</a><a href="skills.html">ความสามารถ</a><a href="contact.html" aria-current=page>ติดต่อ</a></nav>
@@ -47,23 +17,7 @@ footer{text-align:center;padding:20px;font-size:.82rem;color:#51638f}
 <button>ส่งข้อมูล</button>
 <p id="msg" role="status"></p>
 </form>
-<script>
-// วาง URL ของ Web app (ลงท้ายด้วย /exec) ตรงนี้
-const URL_SHEET = 'https://script.google.com/macros/s/AKfycbyhKhKxscylNoe5JZO2Bx9lRyojhxZrqfBOV7LnRmyGB_D0Is-BJFHyQsqK5HPhIaPZag/exec';
-const f = document.getElementById('f'), msg = document.getElementById('msg');
-f.onsubmit = async e => {
-  e.preventDefault();
-  if (!URL_SHEET.startsWith('https://')) return msg.textContent = 'ยังไม่ได้ใส่ URL ใน contact.html';
-  const btn = f.querySelector('button');
-  btn.disabled = true; msg.textContent = 'กำลังส่ง...';
-  try {
-    const r = await fetch(URL_SHEET, {method:'POST', body:new URLSearchParams(new FormData(f))});
-    if ((await r.json()).result !== 'ok') throw 0;
-    f.reset(); msg.textContent = 'ส่งข้อมูลเรียบร้อยแล้ว';
-  } catch { msg.textContent = 'ส่งไม่สำเร็จ ตรวจสอบ URL และการตั้งค่า Deploy'; }
-  btn.disabled = false;
-};
-</script>
+<script src="form.js"></script>
 </main>
 <footer>วิทยาลัยเทคโนโลยีพณิชยการบ้านดุง</footer>
 </body>
