@@ -1,5 +1,5 @@
 // วาง URL ของ Web app (ลงท้ายด้วย /exec) ตรงนี้
-const URL_SHEET = 'https://script.google.com/macros/s/AKfycbyhKhKxscylNoe5JZO2Bx9lRyojhxZrqfBOV7LnRmyGB_D0Is-BJFHyQsqK5HPhIaPZag/exec';
+const URL_SHEET = 'PASTE_WEB_APP_URL';
 const f = document.getElementById('f'), msg = document.getElementById('msg');
 f.onsubmit = async e => {
   e.preventDefault();
